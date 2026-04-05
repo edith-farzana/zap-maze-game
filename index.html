@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Maze Game</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+      <h1 class="game-title">Zap Maze</h1>
+      <p class="subtitle">Are you ready to get lost?</p>
+      
+      <div class="character-selection">
+        <div class="character-card selected" data-char="boy">
+          <canvas id="boy-preview" width="64" height="64"></canvas>
+          <p>Boy</p>
+        </div>
+        <div class="character-card" data-char="girl">
+          <canvas id="girl-preview" width="64" height="64"></canvas>
+          <p>Girl</p>
+        </div>
+        <div class="character-card" data-char="alien">
+          <canvas id="alien-preview" width="64" height="64"></canvas>
+          <p>Alien</p>
+        </div>
+      </div>
+
+      <button id="start-btn" class="pixel-btn">Start Game</button>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" class="screen hidden">
+      <div id="hud">
+        <div class="lives">
+          <canvas class="heart floating" id="heart-1" width="48" height="48"></canvas>
+          <canvas class="heart floating" id="heart-2" width="48" height="48"></canvas>
+          <canvas class="heart floating" id="heart-3" width="48" height="48"></canvas>
+        </div>
+        <div class="timer" id="timer-display">1:00</div>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+      
+      <!-- Game Over / Win Overlay -->
+      <div id="end-overlay" class="hidden">
+        <h2 id="end-title">Game Over</h2>
+        <p id="end-message">You ran out of time!</p>
+        <button id="restart-btn" class="pixel-btn">Try Again</button>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
